@@ -2,45 +2,59 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 public class Main {
-    BufferedReader leitor = new BufferedReader(new InputStreamReader(System.in));
-    public static void main(String[] args) {
-        Main objeto = new Main();
-        objeto.menu();
+    private BufferedReader leitor = new BufferedReader(new InputStreamReader(System.in));
+    private Transporte transporte = new Transporte();
+
+    public static void main(String[] args) throws Exception {
+        Main app = new Main();
+        app.iniciar();
+    }
+
+    public void iniciar() throws Exception {
+        System.out.print("Informe o arquivo de configuracao: ");
+        String arqConfig = leitor.readLine().trim();
+        transporte.carregarConfiguracoes(arqConfig);
+        menu();
     }
 
     public void menu() throws Exception {
         int op;
 
         do {
-            System.out.println("\n--------- MENU TRANSPORTADORA ---------\n");
-            System.out.println("\n1 - Importar Arquivo de Encomendas\n");
-            System.out.println("\n2 - Exibir Encomendas Normais\n");
-            System.out.println("\n3 - Exibir Encomendas Expressas\n");
-            System.out.println("\n0 - Sair do Programa\n");
-            System.out.println("Escolha uma das Opções: ");
+            System.out.println("\n--------- MENU TRANSPORTADORA ---------");
+            System.out.println("1 - Importar Arquivo de Encomendas");
+            System.out.println("2 - Exibir Encomendas Normais");
+            System.out.println("3 - Exibir Encomendas Expressas");
+            System.out.println("0 - Sair do Programa");
+            System.out.print("Escolha uma das Opcoes: ");
 
-            try{
-                op = Integer.parseInt(menu.nextLine().trim());
+            try {
+                op = Integer.parseInt(leitor.readLine().trim());
             } catch (NumberFormatException e) {
                 op = -1;
             }
 
-            switch (menu) {
+            switch (op) {
                 case 1:
                     System.out.print("Nome do Arquivo de Encomendas: ");
-                    menu.importarDados(objeto.nextLine().trim());
+                    String arqEncomendas = leitor.readLine().trim();
+                    transporte.importarDados(arqEncomendas);
                     break;
-                case 2: 
-                    menu.exibirNormais();
+                case 2:
+                    transporte.exibirNormais();
                     break;
                 case 3:
-                    menu.exibirExpressas();
+                    transporte.exibirExpressas();
                     break;
-                default: 
-                    System.out.println("Opção Inválida.");
+                case 0:
+                    System.out.println("Encerrando o programa...");
+                    break;
+                default:
+                    System.out.println("Opcao Invalida.");
                     break;
             }
         } while (op != 0);
-        menu.close();
+
+        leitor.close();
     }
 }
