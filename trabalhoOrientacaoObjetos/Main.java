@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 public class Main {
+    
     private BufferedReader leitor = new BufferedReader(new InputStreamReader(System.in));
     private Transporte transporte = new Transporte();
 
@@ -10,6 +11,7 @@ public class Main {
         app.iniciar();
     }
 
+    // Solicita o arquivo de configuracao antes de abrir o menu principal
     public void iniciar() throws Exception {
         System.out.print("Informe o arquivo de configuracao: ");
         String arqConfig = leitor.readLine().trim();
@@ -28,12 +30,14 @@ public class Main {
             System.out.println("0 - Sair do Programa");
             System.out.print("Escolha uma das Opcoes: ");
 
+            // Evita que letras ou entrada vazia quebrem o programa com NumberFormatException
             try {
                 op = Integer.parseInt(leitor.readLine().trim());
             } catch (NumberFormatException e) {
                 op = -1;
             }
 
+            // Direciona a opcao escolhida para o metodo correspondente em Transporte
             switch (op) {
                 case 1:
                     System.out.print("Nome do Arquivo de Encomendas: ");
@@ -54,7 +58,8 @@ public class Main {
                     break;
             }
         } while (op != 0);
-
+        
         leitor.close();
     }
 }
+
