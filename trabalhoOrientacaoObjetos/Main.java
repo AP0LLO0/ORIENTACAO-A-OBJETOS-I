@@ -14,9 +14,9 @@ public class Main {
     // Solicita o arquivo de configuracao antes de abrir o menu principal
     public void iniciar() throws Exception {
         System.out.print("Informe o arquivo de configuracao: ");
-        String arqConfig = leitor.readLine().trim();
-        transporte.carregarConfiguracoes(arqConfig);
-        menu();
+        String arqConfig = leitor.readLine().trim(); // lê o que o usuário escreve até apertar Enter. "trim() remove os espaços"
+        transporte.carregarConfiguracoes(arqConfig); // aqui chama o metodo da classe transporte com o nome do arquivo para ele abrir o CSV e setar os valores.
+        menu(); // volta para o loop do menu.
     }
 
     public void menu() throws Exception {
